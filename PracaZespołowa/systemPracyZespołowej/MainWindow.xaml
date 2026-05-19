@@ -1,0 +1,140 @@
+﻿<Window x:Class="systemPracyZespołowej.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:systemPracyZespołowej"
+        mc:Ignorable="d"
+        Title="System Pracy Zespołowej" 
+        Height="650" 
+        Width="1050"
+        MinWidth="900">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*" MinWidth="320"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Role i użytkownicy" Margin="4">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="8">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBox x:Name="txtNowaRola" 
+                                 Width="155" 
+                                 Margin="0,0,8,0" 
+                                 VerticalContentAlignment="Center"/>
+                        <Button Content="Dodaj rolę" 
+                                Click="BtnAddRole_Click"
+                                Padding="12,4"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="txtNowyUzytkownik" 
+                                 Width="155" 
+                                 Margin="0,0,8,0" 
+                                 VerticalContentAlignment="Center"/>
+                        <Button Content="Dodaj użytkownika" 
+                                Click="BtnAddUser_Click"
+                                Padding="12,4"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ListBox x:Name="lstRole" 
+                         Margin="8" 
+                         ItemsSource="{Binding Roles}" 
+                         DisplayMemberPath="Name"
+                         SelectedIndex="0"/>
+
+                <ListBox x:Name="lstUzytkownicyRoli" 
+                         DockPanel.Dock="Bottom" 
+                         Height="160" 
+                         Margin="8,4,8,8"/>
+            </DockPanel>
+        </GroupBox>
+
+        <GroupBox Header="Etapy projektu" Grid.Column="1" Margin="4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="8">
+                    <TextBox x:Name="txtNowyEtap" 
+                             Width="280" 
+                             Margin="0,0,8,0"
+                             VerticalContentAlignment="Center"/>
+                    <Button Content="Dodaj etap" 
+                            Click="BtnAddStage_Click"
+                            Padding="14,5"/>
+                </StackPanel>
+
+                <ListBox x:Name="lstEtapy" 
+                         Grid.Row="1" 
+                         Margin="8"
+                         ItemsSource="{Binding Stages}" 
+                         DisplayMemberPath="Name"
+                         SelectedIndex="0"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Szczegóły etapu" Grid.Column="2" Margin="4">
+            <Grid Margin="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="170"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="4,4,4,10">
+                    <TextBlock Text="Opis etapu:" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtOpisEtapu" 
+                             AcceptsReturn="True" 
+                             TextWrapping="Wrap" 
+                             VerticalScrollBarVisibility="Auto"
+                             Height="110"
+                             TextChanged="TxtStageDescription_TextChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="4" Orientation="Horizontal">
+                    <TextBox x:Name="txtKomentarz" 
+                             Width="195" 
+                             Margin="0,0,6,0"
+                             VerticalContentAlignment="Center"/>
+                    <TextBox x:Name="txtAutorKomentarza" 
+                             Width="105" 
+                             Margin="0,0,8,0"
+                             VerticalContentAlignment="Center"
+                             Text="Użytkownik"/>
+                    <Button Content="Dodaj komentarz" 
+                            Click="BtnAddComment_Click"
+                            Padding="10,5"/>
+                </StackPanel>
+
+                <Grid Grid.Row="3" Margin="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Header="Komentarze">
+                        <ListBox x:Name="lstKomentarze" 
+                                 Margin="4"
+                                 DisplayMemberPath="Text"/>
+                    </GroupBox>
+
+                    <GroupBox Header="Historia zmian" Grid.Column="1">
+                        <ListBox x:Name="lstHistoria" 
+                                 Margin="4"
+                                 DisplayMemberPath="Description"/>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
